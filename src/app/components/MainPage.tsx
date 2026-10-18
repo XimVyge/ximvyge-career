@@ -1,194 +1,235 @@
-import "./MainPage.css";
-
-const highlights = [
-  { value: "50M+", label: "registered users supported" },
-  { value: "~1M", label: "requests handled per day" },
-  { value: "15s → <500ms", label: "P95 latency improvement" },
-];
+import Image from "next/image";
+import Link from "next/link";
 
 const experience = [
   {
     company: "Maya Philippines Inc.",
     role: "Software Engineer",
-    period: "Apr 2025 – Present",
-    description:
-      "Building and maintaining backend services for a high-scale financial platform used by millions of customers.",
-    bullets: [
-      "Own production microservices across development, deployment, maintenance, and incident resolution.",
-      "Designed REST APIs and asynchronous integrations using Amazon SNS and SQS.",
-      "Spearheaded a backend refactor that reduced API P95 latency from ~15s to under 500ms.",
-      "Lead sprint planning, review pull requests, and help onboard new engineers.",
+    period: "April 2025 - Present",
+    summary:
+      "Building and operating backend services for a financial platform supporting more than 50 million registered users.",
+    details: [
+      "Own production services through design, implementation, deployment, maintenance, and incident response.",
+      "Moved a critical API from a synchronous third-party dependency to event-driven processing, reducing P95 latency from about 15 seconds to under 500 milliseconds.",
+      "Design REST APIs and asynchronous integrations with Java 21, Spring Boot 3, Amazon SNS, and Amazon SQS.",
+      "Built an internal AI-assisted developer tool adopted company-wide and mentor engineers through reviews and onboarding.",
     ],
-    stack: ["Java 21", "Spring Boot 3", "PostgreSQL", "Docker", "AWS", "SQS", "SNS"],
   },
   {
     company: "Monstarlab Philippines",
     role: "Full Stack Developer",
-    period: "Aug 2023 – Apr 2025",
-    description:
-      "Delivered enterprise web platforms for international clients across maritime, government-linked, HR, and document workflows.",
-    bullets: [
-      "Developed backend services and frontend features using Java, Spring Boot, React, and TypeScript.",
-      "Worked with stakeholders to translate business requirements into maintainable software solutions.",
-      "Supported production systems, feature enhancements, and application issue resolution.",
+    period: "August 2023 - April 2025",
+    summary:
+      "Delivered and maintained enterprise software for international clients across public-service, HR, and business workflows.",
+    details: [
+      "Contributed to a government-partnered retirement contribution platform used by registered companies and professionals nationwide.",
+      "Built and maintained HR management features, payment integrations, and email notification workflows.",
+      "Worked across the full delivery lifecycle, from requirements and implementation to testing and production support.",
     ],
-    stack: ["Java", "Spring Boot", "React", "TypeScript", "REST APIs"],
   },
   {
-    company: "Freelance + Early Experience",
-    role: "Full Stack Developer / Intern",
-    period: "2022 – 2023",
-    description:
-      "Built client-facing web applications, gathered requirements, implemented features, and supported deployed systems.",
-    bullets: [
-      "Developed custom web applications and assisted with testing, troubleshooting, and production fixes.",
+    company: "NutNull IT Solutions",
+    role: "Full Stack Developer Intern",
+    period: "February 2023 - May 2023",
+    summary: "Built and tested client web applications while learning production troubleshooting and delivery practices.",
+    details: [
+      "Developed web features with C#, ASP.NET, Angular, and Node.js, and assisted with application testing and issue resolution.",
     ],
-    stack: ["JavaScript", "React", "Node.js", "SQL"],
   },
 ];
 
-const capabilities = [
+const contributions = [
   {
-    title: "Backend Engineering",
-    items: ["Java", "Spring Boot", "REST APIs", "Microservices", "PostgreSQL"],
+    number: "01",
+    title: "A slow path, redesigned",
+    context: "Maya · Production performance",
+    description:
+      "Replaced a synchronous third-party request path with event-driven asynchronous processing. P95 latency moved from about 15 seconds to under 500 milliseconds.",
   },
   {
-    title: "Architecture",
-    items: ["Distributed Systems", "Event-Driven Architecture", "System Design", "Performance Optimization"],
+    number: "02",
+    title: "Services that communicate asynchronously",
+    context: "Maya · SNS and SQS",
+    description:
+      "Designed event-driven integrations to decouple microservices and support backend workflows on a financial platform handling roughly one million daily requests.",
   },
   {
-    title: "Cloud & DevOps",
-    items: ["AWS EC2", "AWS S3", "AWS SQS", "AWS SNS", "Docker", "GitHub Actions", "GitLab CI/CD"],
-  },
-];
-
-const projects = [
-  {
-    title: "Financial Platform Performance Refactor",
-    body: "Led a backend refactor that reduced a production API's P95 latency from approximately 15 seconds to under 500 milliseconds.",
-  },
-  {
-    title: "Event-Driven Service Integrations",
-    body: "Designed asynchronous SNS/SQS event flows to decouple production services and support more reliable backend workflows.",
-  },
-  {
-    title: "Enterprise Platforms",
-    body: "Built and supported enterprise applications for document workflows, HR systems, and client-facing operations.",
+    number: "03",
+    title: "Less friction in the development loop",
+    context: "Maya · Internal developer tooling",
+    description:
+      "Built an AI-assisted internal developer tool that was adopted company-wide, and introduced AI-supported practices with code quality kept in view.",
   },
 ];
 
-const MainPage = () => {
-  return (
-    <main className="page">
-      <header className="site-header">
-        <a href="#top" className="logo">XVN</a>
-        <nav>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#work">Work</a>
-          <a href="#contact">Contact</a>
-        </nav>
-      </header>
+const skillGroups = [
+  { title: "Backend", items: "Java, Spring Boot, Spring MVC, REST APIs, microservices, Maven, OpenAPI, Swagger" },
+  { title: "Systems", items: "Distributed systems, event-driven architecture, cloud-native applications, performance optimization" },
+  { title: "Cloud and data", items: "AWS (EC2, S3, SNS, SQS), Azure, Docker, PostgreSQL, MySQL, SQL Server, Elasticsearch, Databricks" },
+  { title: "Languages and delivery", items: "Java, TypeScript, JavaScript, Python, SQL, C#, Git, GitHub Actions, GitLab CI/CD, Azure DevOps" },
+  { title: "Product engineering", items: "React, Node.js, ASP.NET, Angular, testing, production support, cross-functional delivery" },
+  { title: "Observability and tooling", items: "Grafana, Splunk, Datadog, JUnit, Mockito, Cursor, Windsurf" },
+];
 
-      <section id="top" className="hero">
-        <div className="hero-content">
-          <p className="label">Backend Software Engineer</p>
-          <h1>Xim Vyge Narciso</h1>
-          <p className="intro">
-            I build reliable backend systems, REST APIs, and event-driven services for enterprise platforms. My current work focuses on Java, Spring Boot, AWS, Docker, PostgreSQL, and production-scale financial systems.
+const MainPage = () => (
+  <main id="top" className="site-shell">
+    <a className="skip-link" href="#main-content">Skip to content</a>
+    <header className="site-header">
+      <a className="wordmark" href="#top" aria-label="Xim Vyge Narciso, home">
+        <span className="wordmark-mark" aria-hidden="true">XN</span>
+        <span>Xim Vyge Narciso</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#experience">Experience</a>
+        <a href="#work">Selected work</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div id="main-content">
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="status-dot" /> Backend software engineer</p>
+          <h1 id="hero-title">Xim Vyge<br />Narciso<span className="title-period">.</span></h1>
+          <p className="hero-summary">
+            I build and improve backend systems for products used at scale. My work centers on Java, Spring Boot, distributed systems, and dependable production services.
           </p>
-          <div className="links">
-            <a href="mailto:ximvyge@gmail.com">Email</a>
-            <a href="https://linkedin.com/in/xim-narciso" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://github.com/XimVyge" target="_blank" rel="noreferrer">GitHub</a>
+          <p className="hero-location">Cagayan de Oro, Philippines <span aria-hidden="true">/</span> English and Filipino</p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="mailto:ximvyge@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href="https://github.com/XimVyge" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href="https://linkedin.com/in/xim-narciso" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div className="profile-card">
-          <img src="/images/profile.png" alt="Xim Vyge Narciso" />
+        <figure className="portrait">
+          <Image
+            src="/images/profile.png"
+            alt="Illustrated profile avatar"
+            width={420}
+            height={420}
+            priority
+            sizes="(max-width: 760px) 78vw, 34vw"
+          />
+          <figcaption><span>Based in Mindanao</span><span>Working across time zones</span></figcaption>
+        </figure>
+        <div className="hero-index" aria-hidden="true">PROFILE / 2026</div>
+      </section>
+
+      <section className="impact" aria-label="Career highlights">
+        <div className="impact-intro">
+          <p className="eyebrow">At a glance</p>
+          <p>Engineering work measured by what it supports and how it behaves.</p>
+        </div>
+        <div className="impact-stat">
+          <strong>50M<span>+</span></strong>
+          <span>registered users on the financial platform I support</span>
+        </div>
+        <div className="impact-stat">
+          <strong>~1M</strong>
+          <span>requests handled per day</span>
+        </div>
+        <div className="impact-stat impact-stat-accent">
+          <strong>&lt;500<span>ms</span></strong>
+          <span>P95 after a production API refactor, down from ~15 seconds</span>
         </div>
       </section>
 
-      <section className="highlights" aria-label="Career highlights">
-        {highlights.map((item) => (
-          <div key={item.label}>
-            <strong>{item.value}</strong>
-            <span>{item.label}</span>
-          </div>
-        ))}
-      </section>
-
-      <section id="experience" className="section">
-        <div className="section-title">
-          <p className="label">Experience</p>
-          <h2>Production backend work across financial and enterprise systems.</h2>
+      <section id="experience" className="content-section experience-section">
+        <div className="section-heading">
+          <p className="eyebrow">01 / Experience</p>
+          <h2>Production ownership, from the first design through the hard parts.</h2>
         </div>
-        <div className="timeline">
-          {experience.map((item) => (
-            <article className="job" key={item.company}>
-              <div className="job-header">
-                <div>
-                  <h3>{item.company}</h3>
-                  <p>{item.role}</p>
+        <div className="experience-list">
+          {experience.map((item, index) => (
+            <article className="experience-item" key={item.company}>
+              <div className="experience-index">0{index + 1}</div>
+              <div className="experience-main">
+                <div className="experience-heading">
+                  <div>
+                    <h3>{item.company}</h3>
+                    <p className="role">{item.role}</p>
+                  </div>
+                  <p className="period">{item.period}</p>
                 </div>
-                <span>{item.period}</span>
-              </div>
-              <p className="job-description">{item.description}</p>
-              <ul>
-                {item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-              </ul>
-              <div className="tags">
-                {item.stack.map((tag) => <span key={tag}>{tag}</span>)}
+                <p className="experience-summary">{item.summary}</p>
+                <ul>
+                  {item.details.map((detail) => <li key={detail}>{detail}</li>)}
+                </ul>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section id="skills" className="section">
-        <div className="section-title">
-          <p className="label">Skills</p>
-          <h2>Technologies and engineering focus.</h2>
+      <section id="work" className="content-section work-section">
+        <div className="section-heading work-heading">
+          <p className="eyebrow">02 / Selected contributions</p>
+          <h2>Specific problems. Measurable changes.</h2>
+          <p className="section-note">These are contributions made as part of product teams. Implementation details are generalized where the work is not public.</p>
         </div>
-        <div className="skills-grid">
-          {capabilities.map((group) => (
-            <article className="skill-card" key={group.title}>
+        <div className="contribution-list">
+          {contributions.map((item) => (
+            <article className="contribution" key={item.number}>
+              <span className="contribution-number">{item.number}</span>
+              <div className="contribution-content">
+                <p className="contribution-context">{item.context}</p>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="expertise" className="content-section expertise-section">
+        <div className="section-heading">
+          <p className="eyebrow">03 / Expertise</p>
+          <h2>A practical toolkit for backend and product engineering.</h2>
+        </div>
+        <div className="skill-grid">
+          {skillGroups.map((group) => (
+            <article className="skill-group" key={group.title}>
               <h3>{group.title}</h3>
-              <div className="tags">
-                {group.items.map((item) => <span key={item}>{item}</span>)}
-              </div>
+              <p>{group.items}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section id="work" className="section">
-        <div className="section-title">
-          <p className="label">Selected Work</p>
-          <h2>Engineering problems I have worked on.</h2>
+      <section className="education-band" aria-labelledby="education-title">
+        <div>
+          <p className="eyebrow">Education</p>
+          <h2 id="education-title">Mindanao State University<br />- General Santos City</h2>
         </div>
-        <div className="work-list">
-          {projects.map((item) => (
-            <article className="work-item" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </article>
-          ))}
+        <div className="education-detail">
+          <p>B.S. Information Technology</p>
+          <p>2019 - 2023 <span aria-hidden="true">·</span> Graduated cum laude</p>
         </div>
       </section>
 
-      <section id="contact" className="contact">
-        <p className="label">Contact</p>
-        <h2>Open to remote backend and full-stack engineering roles.</h2>
-        <p>
-          Best fit: Java/Spring backend roles, fintech platforms, distributed systems, cloud-native services, and performance-focused engineering teams.
-        </p>
-        <div className="links centered">
-          <a href="mailto:ximvyge@gmail.com">ximvyge@gmail.com</a>
-          <a href="https://linkedin.com/in/xim-narciso" target="_blank" rel="noreferrer">LinkedIn</a>
+      <section id="contact" className="contact-section">
+        <div>
+          <p className="eyebrow">04 / Contact</p>
+          <h2>Good systems start with a useful conversation.</h2>
+        </div>
+        <div className="contact-details">
+          <a className="contact-email" href="mailto:ximvyge@gmail.com">ximvyge@gmail.com <span aria-hidden="true">↗</span></a>
+          <p>For engineering roles, collaboration, or a conversation about backend systems.</p>
+          <div className="contact-links">
+            <a href="https://linkedin.com/in/xim-narciso" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/XimVyge" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </section>
-    </main>
-  );
-};
+    </div>
+
+    <footer className="site-footer">
+      <span>© {new Date().getFullYear()} Xim Vyge Narciso</span>
+      <span>Built around real work, kept deliberately simple.</span>
+      <Link href="/privacy">Privacy</Link>
+    </footer>
+  </main>
+);
 
 export default MainPage;

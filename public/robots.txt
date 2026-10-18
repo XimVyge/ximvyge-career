@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ximvyge-career.vercel.app/sitemap.xml
