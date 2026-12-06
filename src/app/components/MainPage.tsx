@@ -7,12 +7,14 @@ const experience = [
     role: "Software Engineer",
     period: "April 2025 - Present",
     summary:
-      "Building and operating backend services for a financial platform supporting more than 50 million registered users.",
+      "Designing and maintaining backend services for a financial platform with 50M+ registered users and approximately one million daily requests.",
     details: [
-      "Own production services through design, implementation, deployment, maintenance, and incident response.",
+      "Own multiple production services end-to-end across development, deployment, maintenance, and operational support.",
       "Moved a critical API from a synchronous third-party dependency to event-driven processing, reducing P95 latency from about 15 seconds to under 500 milliseconds.",
       "Design REST APIs and asynchronous integrations with Java 21, Spring Boot 3, Amazon SNS, and Amazon SQS.",
-      "Built an internal AI-assisted developer tool adopted company-wide and mentor engineers through reviews and onboarding.",
+      "Built an AI-powered internal developer tool that addressed a major team pain point and was adopted company-wide.",
+      "Introduced AI-augmented development practices using Cursor and Windsurf; investigate production issues with Grafana, Splunk, and Dynatrace; and lead sprint planning, reviews, and onboarding mentorship.",
+      "Led the end-to-end production release of a new microservice and collaborate with architects, product managers, QA, and cross-functional teams.",
     ],
   },
   {
@@ -22,18 +24,27 @@ const experience = [
     summary:
       "Delivered and maintained enterprise software for international clients across public-service, HR, and business workflows.",
     details: [
-      "Contributed to a government-partnered retirement contribution platform used by registered companies and professionals nationwide.",
-      "Built and maintained HR management features, payment integrations, and email notification workflows.",
+      "Contributed to a government-partnered maritime document platform used by registered maritime companies and professionals nationwide.",
+      "Built and maintained a human resource management system across planning, feature delivery, issue resolution, and production maintenance; integrated payment services and email notifications into client-facing applications.",
       "Worked across the full delivery lifecycle, from requirements and implementation to testing and production support.",
     ],
   },
   {
     company: "NutNull IT Solutions",
-    role: "Full Stack Developer Intern",
+    role: "Software Engineering Intern",
     period: "February 2023 - May 2023",
-    summary: "Built and tested client web applications while learning production troubleshooting and delivery practices.",
+    summary: "Built and tested web applications for client projects, gaining practical experience in delivery and client-oriented development.",
     details: [
-      "Developed web features with C#, ASP.NET, Angular, and Node.js, and assisted with application testing and issue resolution.",
+      "Contributed to building and testing web applications for client projects.",
+    ],
+  },
+  {
+    company: "Freelance Software Developer",
+    role: "Full Stack Developer",
+    period: "January 2022 - January 2023",
+    summary: "Built custom web applications end-to-end for clients, from requirements gathering through deployment.",
+    details: [
+      "Managed delivery from implementation and bug fixing through deployment and direct client communication.",
     ],
   },
 ];
@@ -63,12 +74,14 @@ const contributions = [
 ];
 
 const skillGroups = [
-  { title: "Backend", items: "Java, Spring Boot, Spring MVC, REST APIs, microservices, Maven, OpenAPI, Swagger" },
-  { title: "Systems", items: "Distributed systems, event-driven architecture, cloud-native applications, performance optimization" },
-  { title: "Cloud and data", items: "AWS (EC2, S3, SNS, SQS), Azure, Docker, PostgreSQL, MySQL, SQL Server, Elasticsearch, Databricks" },
-  { title: "Languages and delivery", items: "Java, TypeScript, JavaScript, Python, SQL, C#, Git, GitHub Actions, GitLab CI/CD, Azure DevOps" },
-  { title: "Product engineering", items: "React, Node.js, ASP.NET, Angular, testing, production support, cross-functional delivery" },
-  { title: "Observability and tooling", items: "Grafana, Splunk, Datadog, JUnit, Mockito, Cursor, Windsurf" },
+  { title: "Languages", items: "Java, TypeScript, JavaScript, Python, SQL, C#" },
+  { title: "Backend and full stack", items: "Spring Boot, Spring MVC, REST APIs, microservices, React, Maven, OpenAPI, Swagger, ASP.NET" },
+  { title: "Architecture", items: "Distributed systems, event-driven architecture, system design, cloud-native applications, performance optimization" },
+  { title: "Cloud and infrastructure", items: "AWS (EC2, S3, SNS, SQS), Microsoft Azure, DigitalOcean, Docker" },
+  { title: "Databases", items: "PostgreSQL, MySQL, Microsoft SQL Server, Firebase, Elasticsearch, Databricks" },
+  { title: "CI/CD and testing", items: "Git, GitHub, GitLab, GitHub Actions, GitLab Pipelines, JUnit, Mockito, Robot Framework" },
+  { title: "Monitoring", items: "Grafana, Splunk, Dynatrace, Port.io" },
+  { title: "AI developer tooling", items: "Cursor, Windsurf, AI-augmented team workflows, AI-powered internal tooling" },
 ];
 
 const MainPage = () => (
@@ -95,7 +108,7 @@ const MainPage = () => (
           <p className="hero-summary">
             I build and improve backend systems for products used at scale. My work centers on Java, Spring Boot, distributed systems, and dependable production services.
           </p>
-          <p className="hero-location">Cagayan de Oro, Philippines <span aria-hidden="true">/</span> English and Filipino</p>
+          <p className="hero-location">Cagayan de Oro, Philippines <span aria-hidden="true">/</span> English (professional working) and Filipino (native)</p>
           <div className="hero-actions">
             <a className="button button-primary" href="mailto:ximvyge@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
             <a className="text-link" href="https://github.com/XimVyge" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
@@ -111,7 +124,7 @@ const MainPage = () => (
             priority
             sizes="(max-width: 760px) 78vw, 34vw"
           />
-          <figcaption><span>Based in Mindanao</span><span>Working across time zones</span></figcaption>
+          <figcaption><span>Cagayan de Oro City</span><span>Java · Spring Boot · AWS</span></figcaption>
         </figure>
         <div className="hero-index" aria-hidden="true">PROFILE / 2026</div>
       </section>
